@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>坠梦卵石 · NapDrop 内部爆炸结构剖视图</title>
+  <style>
+    :root {
+      --bg: #f8f8f6;
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #63636b;
+      --border: #e4e4e7;
+      --primary: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111216;
+        --card: #1a1c22;
+        --fg: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #2c2f38;
+        --primary: #38bdf8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 840px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .controls { display: flex; align-items: center; gap: 10px; }
+    button {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .footer {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    svg { width: 100%; height: auto; display: block; margin: 6px auto; }
+    .clickable { cursor: pointer; transition: opacity 0.18s ease; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <div class="controls">
+        <strong>坠梦卵石 · NapDrop 爆炸剖视图</strong>
+        <span class="muted">展开</span>
+        <input id="explodeSlider" type="range" min="0" max="100" value="90" style="width:160px;accent-color:var(--primary);" />
+        <span id="explodeVal" class="mono muted">90%</span>
+      </div>
+      <div class="controls">
+        <button id="btnXray" type="button">外壳透视: 关</button>
+        <button id="btnReset" type="button">重置</button>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 780 344" role="img" aria-label="NapDrop 坠梦卵石五层内部爆炸结构剖视图">
+      <defs>
+        <linearGradient id="shellTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7f5f0" />
+          <stop offset="55%" stop-color="#e8e4dc" />
+          <stop offset="100%" stop-color="#d2cdc3" />
+        </linearGradient>
+        <linearGradient id="shellInnerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#cbc5ba" />
+          <stop offset="100%" stop-color="#e3dfd7" />
+        </linearGradient>
+        <linearGradient id="shellBottomGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ebe7df" />
+          <stop offset="65%" stop-color="#dcd7ce" />
+          <stop offset="100%" stop-color="#c4beb3" />
+        </linearGradient>
+        <linearGradient id="haloGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.98" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85" />
+        </linearGradient>
+        <filter id="iceGlow" x="-25%" y="-40%" width="150%" height="180%">
+          <feGaussianBlur stdDeviation="4.2" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <linearGradient id="pcbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2b2f36" />
+          <stop offset="60%" stop-color="#1b1e23" />
+          <stop offset="100%" stop-color="#111317" />
+        </linearGradient>
+        <linearGradient id="goldPadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f6d57a" />
+          <stop offset="50%" stop-color="#d9a938" />
+          <stop offset="100%" stop-color="#b5831f" />
+        </linearGradient>
+        <linearGradient id="lipoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e5e9ef" />
+          <stop offset="48%" stop-color="#c3cbd6" />
+          <stop offset="100%" stop-color="#9aa4b2" />
+        </linearGradient>
+        <linearGradient id="lraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f1f5f9" />
+          <stop offset="45%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#64748b" />
+        </linearGradient>
+        <linearGradient id="magnetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f8fafc" />
+          <stop offset="50%" stop-color="#94a3b8" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+      </defs>
+
+      <line x1="225" y1="18" x2="225" y2="328" stroke="var(--muted)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 4" />
+      <ellipse cx="225" cy="322" rx="112" ry="16" fill="#000" fill-opacity="0.12" />
+
+      <g id="layer-4" class="clickable">
+        <path d="M 112 174 C 112 206, 338 206, 338 174 C 338 186, 288 202, 225 202 C 162 202, 112 186, 112 174 Z" fill="url(#shellBottomGrad)" stroke="#a8a298" stroke-width="1.1" />
+        <ellipse cx="225" cy="174" rx="113" ry="38" fill="url(#shellInnerGrad)" stroke="#b3ada3" stroke-width="1.2" />
+        <ellipse cx="225" cy="174" rx="103" ry="32" fill="#d9d4cb" stroke="#bfb9ae" stroke-width="0.9" />
+        <path d="M 214 148 L 214 200 M 162 154 C 176 154, 184 164, 184 176 C 184 188, 174 196, 160 196" fill="none" stroke="#b5afa4" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="192" cy="188" rx="11" ry="4.8" fill="#475569" />
+        <ellipse cx="192" cy="185.5" rx="11" ry="4.5" fill="url(#magnetGrad)" stroke="#64748b" stroke-width="0.8" />
+        <ellipse cx="262" cy="188" rx="11" ry="4.8" fill="#475569" />
+        <ellipse cx="262" cy="185.5" rx="11" ry="4.5" fill="url(#magnetGrad)" stroke="#64748b" stroke-width="0.8" />
+        <path d="M 328 168 L 339 171 L 339 180 L 327 182 Z" fill="#52525b" stroke="#71717a" stroke-width="0.8" />
+      </g>
+
+      <g id="layer-3" class="clickable">
+        <ellipse cx="168" cy="174" rx="34" ry="13.5" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" />
+        <path d="M 143 173 L 143 181 C 143 187, 193 187, 193 181 L 193 173 Z" fill="#64748b" stroke="#475569" stroke-width="0.9" />
+        <ellipse cx="168" cy="173" rx="25" ry="10.5" fill="url(#lraGrad)" stroke="#475569" stroke-width="1" />
+        <ellipse cx="168" cy="173" rx="14" ry="5.5" fill="none" stroke="#94a3b8" stroke-width="0.9" />
+        <path d="M 192 172 C 204 170, 210 165, 218 164" fill="none" stroke="#ef4444" stroke-width="1.4" />
+        <path d="M 192 175 C 204 174, 210 169, 218 168" fill="none" stroke="#334155" stroke-width="1.4" />
+        <path d="M 226 166 L 298 158 L 314 179 L 242 188 Z" fill="#8e99a8" />
+        <path d="M 226 159 L 226 166 L 242 188 L 242 181 Z" fill="#7c8796" />
+        <path d="M 242 181 L 242 188 L 314 179 L 314 172 Z" fill="#6b7685" />
+        <path d="M 226 159 L 298 151 L 314 172 L 242 181 Z" fill="url(#lipoGrad)" stroke="#7c8796" stroke-width="1" />
+        <path d="M 226 159 L 241 157.3 L 257 179.2 L 242 181 Z" fill="#d97706" fill-opacity="0.72" />
+        <path d="M 233 162 C 224 160, 220 156, 216 154" fill="none" stroke="#ef4444" stroke-width="1.5" />
+        <path d="M 236 166 C 226 165, 222 160, 217 158" fill="none" stroke="#1e293b" stroke-width="1.5" />
+      </g>
+
+      <g id="layer-2" class="clickable">
+        <path d="M 118 170 L 118 175 C 118 197, 332 197, 332 175 L 332 170 Z" fill="#0d0f12" stroke="#3f444d" stroke-width="0.9" />
+        <ellipse cx="225" cy="170" rx="107" ry="35" fill="url(#pcbGrad)" stroke="#4b5260" stroke-width="1.1" />
+        <path d="M 134 170 C 134 152, 182 142, 218 144 C 202 156, 202 184, 218 196 C 182 198, 134 188, 134 170 Z" fill="url(#goldPadGrad)" fill-opacity="0.88" stroke="#fde68a" stroke-width="0.8" />
+        <path d="M 152 157 L 192 157 M 146 166 L 198 166 M 146 175 L 198 175 M 154 184 L 192 184" stroke="#926311" stroke-opacity="0.45" stroke-width="0.8" />
+        <polygon points="218,162 252,158 260,173 226,177" fill="#0f1115" stroke="#52525b" stroke-width="0.9" />
+        <line x1="222" y1="160" x2="248" y2="157" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="2 2.5" />
+        <line x1="229" y1="178" x2="256" y2="175" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="2 2.5" />
+        <polygon points="265,154 278,152.5 282,160.5 269,162" fill="#18181b" stroke="#94a3b8" stroke-width="0.8" />
+        <polygon points="232,182 252,180 256,189 236,191" fill="#18181b" stroke="#64748b" stroke-width="0.8" />
+        <polygon points="285,175 296,173.5 299,180 288,181.5" fill="#18181b" stroke="#64748b" stroke-width="0.7" />
+        <polygon points="266,178 277,176.5 280,183 269,184.5" fill="#18181b" stroke="#64748b" stroke-width="0.7" />
+        <circle cx="225" cy="138.5" r="3.4" fill="#bae6fd" filter="url(#iceGlow)" />
+        <circle cx="225" cy="201.5" r="3.4" fill="#bae6fd" filter="url(#iceGlow)" />
+        <path d="M 310 164 L 333 162 L 338 170 L 338 177 L 315 179 L 310 171 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.9" />
+        <ellipse cx="335.5" cy="173.5" rx="2.4" ry="4.5" fill="#1e293b" />
+      </g>
+
+      <g id="layer-1" class="clickable">
+        <ellipse cx="225" cy="170" rx="112" ry="37.5" fill="none" stroke="url(#haloGrad)" stroke-width="5.5" filter="url(#iceGlow)" />
+        <ellipse cx="225" cy="170" rx="112" ry="37.5" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-opacity="0.9" />
+      </g>
+
+      <g id="layer-0" class="clickable">
+        <ellipse cx="225" cy="170" rx="113" ry="38" fill="url(#shellInnerGrad)" fill-opacity="0.88" stroke="#b3ada3" stroke-width="1" />
+        <path id="upperDome" d="M 112 170 C 112 116, 338 116, 338 170 C 338 190, 288 204, 225 204 C 162 204, 112 190, 112 170 Z" fill="url(#shellTopGrad)" stroke="#a8a298" stroke-width="1.15" />
+        <ellipse id="upperHighlight" cx="205" cy="147" rx="56" ry="15" fill="#ffffff" fill-opacity="0.45" />
+      </g>
+
+      <g id="callouts">
+        <g class="callout-item clickable" data-idx="0">
+          <path id="lead-0" fill="none" stroke="var(--muted)" stroke-opacity="0.6" stroke-width="1.1" />
+          <circle id="dot-0" r="2.8" fill="var(--primary)" />
+          <text x="414" y="42" fill="var(--fg)" font-size="13" font-weight="600">① 哑光鹅卵石上壳 (52×38mm)</text>
+          <text x="414" y="59" fill="var(--muted)" font-size="12">1.2mm 9600 树脂/尼龙 · 隔空穿透指腹测容</text>
+        </g>
+        <g class="callout-item clickable" data-idx="1">
+          <path id="lead-1" fill="none" stroke="var(--muted)" stroke-opacity="0.6" stroke-width="1.1" />
+          <circle id="dot-1" r="2.8" fill="var(--primary)" />
+          <text x="414" y="106" fill="var(--fg)" font-size="13" font-weight="600">② 腰缝磨砂匀光导光环</text>
+          <text x="414" y="123" fill="var(--muted)" font-size="12">柔光漫射 2× WS2812B 冰蓝/紫/绿微光</text>
+        </g>
+        <g class="callout-item clickable" data-idx="2">
+          <path id="lead-2" fill="none" stroke="var(--muted)" stroke-opacity="0.6" stroke-width="1.1" />
+          <circle id="dot-2" r="2.8" fill="var(--primary)" />
+          <text x="414" y="170" fill="var(--fg)" font-size="13" font-weight="600">③ 48×34mm 哑黑沉金双层 PCB</text>
+          <text x="414" y="187" fill="var(--muted)" font-size="12">沉金握持电极 · CH32V203 · LIS2DH12 · Type-C</text>
+        </g>
+        <g class="callout-item clickable" data-idx="3">
+          <path id="lead-3" fill="none" stroke="var(--muted)" stroke-opacity="0.6" stroke-width="1.1" />
+          <circle id="dot-3" r="2.8" fill="var(--primary)" />
+          <text x="414" y="234" fill="var(--fg)" font-size="13" font-weight="600">④ 触觉与动力层 (LD0832 + 402030)</text>
+          <text x="414" y="251" fill="var(--muted)" font-size="12">175Hz 线性马达 (&lt;22dB) · 200mAh 续航 45 天</text>
+        </g>
+        <g class="callout-item clickable" data-idx="4">
+          <path id="lead-4" fill="none" stroke="var(--muted)" stroke-opacity="0.6" stroke-width="1.1" />
+          <circle id="dot-4" r="2.8" fill="var(--primary)" />
+          <text x="414" y="298" fill="var(--fg)" font-size="13" font-weight="600">⑤ 哑光下壳 + 2× N35 定位磁铁</text>
+          <text x="414" y="315" fill="var(--muted)" font-size="12">防滚桌角吸附 · 电池/马达限位筋 · Type-C 槽</text>
+        </g>
+      </g>
+    </svg>
+
+    <div class="footer">
+      <div class="controls">
+        <span id="infoBadge" class="badge">整机叠层</span>
+        <span id="infoDesc" class="muted">拖动滑块可动态拆装 · 点击任意图层或右侧标注查看硬件细节</span>
+      </div>
+      <span id="infoPrice" class="mono">总 BOM: ¥22.50</span>
+    </div>
+  </div>
+
+  <script>
+    const LAYERS = [
+      { id: 'layer-0', baseOffset: -112, ax: 332, ay: 156, labelY: 46, badge: '① 上壳', desc: '52×38×16mm 鹅卵石曲线上盖，1.2mm 壳壁兼顾亲肤握感与隔空指腹电容感应（PAD_FINGER）。', price: '上下壳 3D 打印 ¥5.00' },
+      { id: 'layer-1', baseOffset: -60, ax: 338, ay: 170, labelY: 110, badge: '② 匀光环', desc: '嵌入上下壳卡扣腰缝的细磨砂导光边圈，把 2 颗 WS2812B 柔和漫射为呼吸光环。', price: '2× WS2812B ¥0.45' },
+      { id: 'layer-2', baseOffset: 0, ax: 339, ay: 170, labelY: 174, badge: '③ 椭圆主板', desc: '48×34mm 双层哑黑沉金板：顶/底铺铜即双面握持电极，集成 CH32V203 + LIS2DH12 + TC118S + Type-C。', price: '主控+传感+驱动 ¥6.20' },
+      { id: 'layer-3', baseOffset: 58, ax: 316, ay: 172, labelY: 238, badge: '④ 触觉与电池', desc: '立得 LD0832 线性谐振马达（TIM1 互补 PWM 直驱 175Hz，<22dB 静音）+ 402030 200mAh 软包锂电。', price: 'LRA + 锂电 ¥9.45' },
+      { id: 'layer-4', baseOffset: 114, ax: 339, ay: 178, labelY: 302, badge: '⑤ 下壳与磁铁', desc: '内置电池/马达限位筋与 Type-C 让位槽；底部嵌套 2 颗 4×2mm N35 磁铁，平时吸附桌角不乱滚。', price: '磁铁 + 辅料 ¥1.40' }
+    ];
+    const slider = document.getElementById('explodeSlider');
+    const explodeVal = document.getElementById('explodeVal');
+    const btnXray = document.getElementById('btnXray');
+    const btnReset = document.getElementById('btnReset');
+    const upperDome = document.getElementById('upperDome');
+    const upperHighlight = document.getElementById('upperHighlight');
+    const infoBadge = document.getElementById('infoBadge');
+    const infoDesc = document.getElementById('infoDesc');
+    const infoPrice = document.getElementById('infoPrice');
+    let xrayOn = false, activeIdx = -1;
+
+    function applyLayout() {
+      const ratio = Number(slider.value) / 100;
+      explodeVal.textContent = `${slider.value}%`;
+      LAYERS.forEach((layer, idx) => {
+        const el = document.getElementById(layer.id);
+        const dy = layer.baseOffset * ratio;
+        el.setAttribute('transform', `translate(0, ${dy.toFixed(1)})`);
+        const curY = layer.ay + dy;
+        document.getElementById(`dot-${idx}`).setAttribute('cx', layer.ax);
+        document.getElementById(`dot-${idx}`).setAttribute('cy', curY.toFixed(1));
+        document.getElementById(`lead-${idx}`).setAttribute('d', `M ${layer.ax} ${curY.toFixed(1)} L 372 ${curY.toFixed(1)} L 392 ${layer.labelY} L 407 ${layer.labelY}`);
+        const dim = (activeIdx !== -1 && activeIdx !== idx);
+        el.style.opacity = dim ? '0.28' : '1';
+        document.querySelector(`.callout-item[data-idx="${idx}"]`).style.opacity = dim ? '0.38' : '1';
+      });
+    }
+    function selectLayer(idx) {
+      activeIdx = (activeIdx === idx) ? -1 : idx;
+      if (activeIdx === -1) {
+        infoBadge.textContent = '整机叠层';
+        infoDesc.textContent = '拖动滑块可动态拆装 · 点击任意图层或右侧标注查看硬件细节';
+        infoPrice.textContent = '总 BOM: ¥22.50';
+      } else {
+        const item = LAYERS[activeIdx];
+        infoBadge.textContent = item.badge;
+        infoDesc.textContent = item.desc;
+        infoPrice.textContent = item.price;
+      }
+      applyLayout();
+    }
+    slider.addEventListener('input', applyLayout);
+    btnXray.addEventListener('click', () => {
+      xrayOn = !xrayOn;
+      upperDome.setAttribute('fill-opacity', xrayOn ? '0.32' : '1');
+      upperHighlight.setAttribute('fill-opacity', xrayOn ? '0.16' : '0.45');
+      btnXray.textContent = xrayOn ? '外壳透视: 开' : '外壳透视: 关';
+    });
+    btnReset.addEventListener('click', () => {
+      slider.value = '90';
+      xrayOn = false;
+      upperDome.setAttribute('fill-opacity', '1');
+      upperHighlight.setAttribute('fill-opacity', '0.45');
+      btnXray.textContent = '外壳透视: 关';
+      activeIdx = -1;
+      selectLayer(-1);
+    });
+    LAYERS.forEach((layer, idx) => {
+      document.getElementById(layer.id).addEventListener('click', () => selectLayer(idx));
+      document.querySelector(`.callout-item[data-idx="${idx}"]`).addEventListener('click', () => selectLayer(idx));
+    });
+    applyLayout();
+  </script>
+</body>
+</html>

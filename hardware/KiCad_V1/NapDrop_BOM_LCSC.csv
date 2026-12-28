@@ -1,0 +1,26 @@
+﻿Comment (规格值),Designator (位号),Footprint (封装),Quantity (数量),LCSC Part # (立创编号),Description (说明)
+CH32V203F6P6,U1,TSSOP-20,1,C2906427,RISC-V 32位MCU 144MHz TSSOP-20
+SWD_4P,J4,PAD_4P_1.27,1,TESTPAD,WCH-Link 烧录调试焊盘 (3V3/SWCLK/SWDIO/GND)
+TACT_4x3,SW1,SW_4x3_SMD,1,C318884,底面隐蔽轻触模式键 (4x3mm 贴片)
+LIS2DH12TR,U2,LGA-12_2x2,1,C110926,ST 超低功耗三轴加速度计 12-bit 1mg/LSB
+PAD_FINGER,PAD1,CAP_PAD_FINGER,1,PCB_PAD,"顶层沉金指腹电容电极 (10.5x15mm, 底层禁铺铜)"
+PAD_PALM,PAD2,CAP_PAD_PALM,1,PCB_PAD,"底层沉金掌心电容电极 (13x5.5mm, 顶层禁铺铜)"
+TC118S,U3,SOP-8,1,C88308,"单通道 H 桥驱动 IC (SOP-8, 驱动 0832 LRA)"
+LD0832_LRA,J3,PAD_2P_2.0,1,C2908681,立得 0832 线性谐振马达焊盘 (175Hz <22dB)
+TYPE-C-31-M-17,J1,USB_C_6P,1,C283540,韩荣 6P Type-C 充电母座 (长轴右端齐平)
+TP4057,U4,SOT23-6,1,C440390,单节锂电池线性充电 IC (Rprog=10k -> 100mA)
+ME6211C33M5G,U5,SOT23-5,1,C82942,微盟 3.3V 低噪低静态电流 LDO
+BAT_402030,J2,PAD_2P_2.0,1,BAT_200mAh,402030 200mAh 3.7V 软包锂电池焊盘
+AO3401A,Q1,SOT23-3,1,C15127,P-MOSFET 高边电源开关 (彻底切断 LED 待机偷电)
+2N7002,Q2,SOT23-3,1,C8545,N-MOSFET 电平隔离管 (防止 4.2V 倒灌 3.3V IO)
+WS2812B-2020,"D1,D2",WS2812B-2020,2,C965555,北侧腰缝全彩微光灯珠 #1 (2.0x2.2mm) / 南侧腰缝全彩微光灯珠 #2 (2.0x2.2mm)
+5.1k,"R1,R2",R_0603,2,C23186,USB-C CC1 识别下拉电阻 (支持 C-to-C 充电) / USB-C CC2 识别下拉电阻 (支持 C-to-C 充电)
+10k,"R3,R4,R5",R_0603,3,C25804,TP4057 充电限流电阻 (10kΩ = 100mA 0.5C 安全慢充) / BOOT0 下拉电阻 (Flash 启动)
+4.7k,"R6,R7",R_0603,2,C23162,LIS2DH12 I2C_SCL 上拉电阻 / LIS2DH12 I2C_SDA 上拉电阻
+1k,"R8,R9",R_0603,2,C21190,PAD_FINGER 电容通道 ESD 限流保护电阻 / PAD_PALM 电容通道 ESD 限流保护电阻
+330,R10,R_0603,1,C23138,WS2812B 数据线阻抗匹配与限流电阻
+100k,"R11,R12,R13",R_0603,3,C25803,Q1 P-MOSFET 栅极上拉电阻 (关断 0μA) / Q2 N-MOSFET 栅极下拉电阻 (复位默认灭灯)
+1M,"R14,R15",R_0603,2,C22935,电池电量分压上电阻 (极低 2μA 功耗) / 电池电量分压下电阻
+10uF,"C1,C2,C3",C_0603,3,C19702,VBUS 输入滤波电容 / VBAT 锂电滤波电容
+100nF,"C4,C5,C6,C8,C9",C_0603,5,C14663,CH32V203 VDD/VDDA 高频退耦电容 / NRST 复位延迟滤波电容
+22uF,C7,C_0603,1,C59461,TC118S 马达大电流本地储能电容 (隔离干扰)
